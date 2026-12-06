@@ -4,13 +4,13 @@ from pathlib import Path
 import numpy as np
 H=60
 FRAMES=[('15m',15),('1h',60),('4h',240),('1d',1440)]
-WIDTH=62
+
 def window(t,c,step,a,n):
     j=np.searchsorted(t,a,side='right')
     s=slice(j-n,j)
     if j<n or t[j-1] != a-a%step or not np.all(np.diff(t[s])==step) or not np.isfinite(c[s]).all(): return None
     return np.log(c[s])
-def encode(series,a):
+def encode(series,a,hours=6):
     feats=[]
     for name,step in FRAMES:
         t,c=series[name]
@@ -24,12 +24,13 @@ def encode(series,a):
     if hh is None:return None
     vol=max(4.,np.sqrt(np.mean(np.diff(hh)**2))*10000)
     pos=np.searchsorted(t,a)
-    p=c[pos:pos+7]
-    if len(p)!=7 or not np.isfinite(p).all() or t[pos+6]!=a+360:return None
+    p=c[pos:pos+hours+1]
+    if len(p)!=hours+1 or not np.isfinite(p).all() or t[pos+hours]!=a+60*hours:return None
     path=np.clip(np.floor(np.log(p[1:]/p[0])*1000000/vol+.5),-32767,32767).astype('<i2')
     return bytes(np.asarray(feats,'int8')), path.tobytes(), vol
 def main():
     parser=argparse.ArgumentParser()
+    parser.add_argument('--hours',type=int,choices=(6,24),default=6)
     parser.add_argument('output')
     parser.add_argument('archives',nargs='+')
     q=parser.parse_args()
@@ -43,13 +44,13 @@ def main():
             for d in range(a,zend,1440):
                 # Rotate UTC hour to capture different intraday sessions.
                 at=d+((d//1440)*7%24)*60
-                if at<=a or at+360>zend: continue
-                item=encode(series,at)
+                if at<=a or at+60*q.hours>zend: continue
+                item=encode(series,at,q.hours)
                 if item is None:continue
                 features,path,vol=item
                 blobs.append(struct.pack('<IH',at,min(65535,round(vol*10)))+features+path)
             stats.append([int(a),int(zend),len(blobs)-begin])
     with Path(q.output).open('wb') as f:
-        f.write(gzip.compress(struct.pack('<4sI',b'FLB1',len(blobs))+b''.join(blobs),mtime=0))
+        f.write(gzip.compress(struct.pack('<4sI',b'FLB2' if q.hours==24 else b'FLB1',len(blobs))+b''.join(blobs),mtime=0))
     print(json.dumps(stats),len(blobs),Path(q.output).stat().st_size)
 if __name__=='__main__':main()

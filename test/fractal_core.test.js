@@ -33,3 +33,22 @@ test('feedback is restricted to closed nonoverlapping observations with similar 
  A.equal(F.match(base,{vol,features,reference:100},at,all).adapted,4);
  A.equal(F.match(base,{vol,features,reference:100},at,all).fitted,12);
 });
+test('v2 provides independent 6h, 12h, and 24h records and reviews, keeps v1 intact',()=>{
+ const b=z.gunzipSync(fs.readFileSync('fractal-btc-v2.bin')), list=F.decode(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength));
+ const at=Date.UTC(2026,11,6,12), ds=Object.fromEntries(Object.entries(F.TFS).map(([k,v])=>[k,bars(at-at%v-v*27,30,v)]));
+ const original=F.forecast(list,ds,at,[]);
+ const all=F.HORIZONS.map(h=>F.forecast(list,ds,at,[],h,F.MODEL2));
+ A.equal(F.merge(all,[original]).length,4);
+ const actual=bars(at,26,H,102);
+ for(const [i,r] of all.entries()){
+  const h=F.HORIZONS[i];
+  A.equal(r.path,undefined);
+  A.equal(r.paths.length,h);A.equal(r.end,at+h*H);A.ok(r.share>=0&&r.share<=1);
+  A.equal(F.evaluate(r,actual).candles.length,h);
+  A.throws(()=>F.evaluate(r,actual.slice(0,h-1)),/확보되지/);
+ }
+ const signed=Array.from({length:40},(_,i)=>({t:at-(75-i)*H,vol:10,features:Array(44).fill(0),path:Array.from({length:24},(_,j)=>j<6?1:-1)}));
+ const f={vol:10,features:Array(44).fill(0),reference:100};
+ A.equal(F.match(signed,f,at,[],6).share,1);
+ A.equal(F.match(signed,f,at,[],24).share,0);
+});

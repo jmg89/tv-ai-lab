@@ -1,7 +1,7 @@
 /* The local journal is independent of the eight chart snapshots.
  * Best-effort recent backup rides on an existing BTC chart, never a new chart slot. */
 'use strict';
-let journalEntries=[],journalSelected=null,knownArchive=null,frBusy=false,frReviewBusy=false,frReady=null,frRemoteTimer=0;
+let journalEntries=[],journalSelected=null,knownArchive=null,frBusy=false,frReviewBusy=false,frReady=null,frRemoteTimer=0,frChosen=6;
 const frNames={long:'롱 우세',short:'숏 우세',neutral:'방향 보류',flat:'횡보'};
 const frText=(id,s)=>$(id).textContent=s;
 const frDate=t=>new Date(t).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
@@ -10,7 +10,7 @@ const frFresh=t=>Math.floor(Date.now()/LabFractal.H)*LabFractal.H===t;
 const frSupported=()=> $('market').value==='crypto'&&$('exchange').value==='binance'&&$('symbol').value.trim().toUpperCase()==='BTCUSDT';
 async function frLoadArchive(){
   if(!knownArchive)knownArchive=(async()=>{
-    const response=await fetch('./fractal-btc-v1.bin');
+    const response=await fetch('./fractal-btc-v2.bin');
     if(!response.ok)throw Error('과거 패턴 파일을 불러오지 못했습니다 (HTTP '+response.status+').');
     if(typeof DecompressionStream!=='function')throw Error('이 브라우저는 패턴 압축 형식을 지원하지 않습니다. 브라우저를 업데이트해 주세요.');
     return LabFractal.decode(await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
@@ -66,18 +66,18 @@ async function frForecast(){
   try{
     const at=Math.floor(Date.now()/LabFractal.H)*LabFractal.H;
     await frRead();
-    let r=journalEntries.find(x=>x.at===at);
-    if(!r){
+    const missing=LabFractal.HORIZONS.filter(h=>!journalEntries.some(x=>x.at===at&&LabFractal.hoursOf(x)===h));
+    if(missing.length){
       const tfs=Object.keys(LabFractal.TFS);
       const vals=await Promise.all([frLoadArchive(),...tfs.map(t=>binance('BTCUSDT',t,50,'binance'))]);
       if(!frFresh(at))throw Error('새 1시간봉이 마감됐어요. 다시 눌러 최신 봉으로 계산해 주세요.');
-      r=LabFractal.forecast(vals[0],Object.fromEntries(tfs.map((t,i)=>[t,vals[i+1]])),at,journalEntries);
-      r.createdAt=Date.now();
-      await frAccept([r]);
+      const series=Object.fromEntries(tfs.map((t,i)=>[t,vals[i+1]]));
+      const rows=missing.map(h=>({...LabFractal.forecast(vals[0],series,at,journalEntries,h,LabFractal.MODEL2),createdAt:Date.now()}));
+      await frAccept(rows);
     }
     frText('frStatus','최초 결과를 이 기기에 저장했어요. 같은 시각의 예측은 덮어쓰지 않아요.');
     frShow('forecast');frRender();frPublishSoon();
-    return r;
+    return journalEntries.find(x=>x.at===at&&LabFractal.hoursOf(x)===frChosen);
   }catch(e){frText('frStatus','예측하지 못했어요: '+e.message);return null;}
   finally{frBusy=false;btn.disabled=false;}
 }
@@ -93,7 +93,7 @@ async function frUpdateReviews() {
     for(const r of todo){
       try{
         const u=new URL('https://data-api.binance.vision/api/v3/klines');
-        u.search=new URLSearchParams({symbol:'BTCUSDT',interval:'1h',startTime:r.at,endTime:r.end-1,limit:6});
+        u.search=new URLSearchParams({symbol:'BTCUSDT',interval:'1h',startTime:r.at,endTime:r.end-1,limit:LabFractal.hoursOf(r)});
         const rsp=await fetch(u,{cache:'no-store'});
         if(!rsp.ok)throw Error('시세 HTTP '+rsp.status);
         const b=normBin(await rsp.json());
@@ -114,12 +114,12 @@ function frShow(panel){
 }
 function frChart(container,r,result){
   container.replaceChildren();
-  const ns='http://www.w3.org/2000/svg', W=660,HH=225, x=i=>14+i*43;
+  const ns='http://www.w3.org/2000/svg', W=660,HH=225, count=LabFractal.hoursOf(r), step=572/Math.max(13,r.history.length+count-1), x=i=>14+i*step;
   const hist=r.history.slice(-8), avg=[r.reference,...r.paths.map(p=>p.mid)], lo=[r.reference,...r.paths.map(p=>p.low)],hi=[r.reference,...r.paths.map(p=>p.high)];
   const all=[...hist,...(result?.candles||[])];
   const min=Math.min(...all.map(b=>b.l),...lo),max=Math.max(...all.map(b=>b.h),...hi);
   const y=v=>165-(v-min)/(max-min||1)*145;
-  const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 '+W+' '+HH);svg.setAttribute('role','img');svg.setAttribute('aria-label',result?'예측선과 실제 시간봉 캔들 비교':'시간봉 캔들과 향후 6시간 예상 경로');
+  const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 '+W+' '+HH);svg.setAttribute('role','img');svg.setAttribute('aria-label',result?'예측선과 실제 시간봉 캔들 비교':'시간봉 캔들과 향후 '+count+'시간 예상 경로');
   const item=(tag,attrs,text)=>{const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(text)n.textContent=text;svg.append(n);};
   const checkpoint=hist.length-1;
   const linePoints=a=>a.map((v,i)=>x(checkpoint+i)+','+y(v)).join(' ');
@@ -134,28 +134,39 @@ function frChart(container,r,result){
   const candles=(bars,start)=>bars.forEach((b,i)=>{
     const px=x(start+i),color=b.c>=b.o?'#2ed6a1':'#ff748b';
     item('line',{x1:px,x2:px,y1:y(b.h),y2:y(b.l),stroke:color,'stroke-width':2});
-    item('rect',{x:px-5,y:Math.min(y(b.c),y(b.o)),width:10,height:Math.max(2,Math.abs(y(b.c)-y(b.o))),fill:color});
+    item('rect',{x:px-Math.min(5,step*.3),y:Math.min(y(b.c),y(b.o)),width:Math.min(10,step*.6),height:Math.max(2,Math.abs(y(b.c)-y(b.o))),fill:color});
   });
   candles(hist,0);if(result)candles(result.candles,checkpoint+1);
   item('polyline',{points:linePoints(avg),fill:'none',stroke:'#8ec6ff','stroke-width':3,'stroke-dasharray':'7 5'});
   item('text',{x:14,y:200,fill:'#a6b8d1','font-size':14},'실제 · 1시간봉');
   item('text',{x:x(checkpoint)+8,y:200,fill:'#a6b8d1','font-size':14},'기준 시각');
-  item('text',{x:x(checkpoint+5),y:200,fill:'#8ec6ff','font-size':14},'+6시간');
+  item('text',{x:x(checkpoint+count)-44,y:200,fill:'#8ec6ff','font-size':14},'+'+count+'시간');
   container.append(svg);
 }
 function frRender(){
-  const r=journalEntries[0];
+  const latest=journalEntries[0],group=latest?journalEntries.filter(x=>x.at===latest.at):[];
+  const byHour=h=>group.find(x=>LabFractal.hoursOf(x)===h&&x.model===LabFractal.MODEL2)||group.find(x=>LabFractal.hoursOf(x)===h);
+  const choices=$('frPeriods');
+  choices.querySelectorAll('button').forEach(b=>{
+    const h=Number(b.dataset.hours), v=byHour(h);
+    b.setAttribute('aria-pressed',String(h===frChosen));
+    const pct=v?Math.round(v.share*100):null;
+    b.querySelector('.longProb').textContent=pct===null?'롱 –':'롱 '+pct+'%';
+    b.querySelector('.shortProb').textContent=pct===null?'숏 –':'숏 '+(100-pct)+'%';
+    if(latest&&!v)b.setAttribute('aria-label',h+'시간 전망 아직 없음');else b.removeAttribute('aria-label');
+  });
+  const r=byHour(frChosen);
+  $('frForecastGraph').hidden=!r;
   if(r){
-    $('frForecastGraph').hidden=false;
-    frText('frForecastTitle',frNames[r.direction]+' · 유사 사례 상승 '+Math.round(r.share*100)+'%');
-    frText('frForecastNote',frDate(r.at)+' 기준 → '+frDate(r.end)+' 마감 · 6시간 후 예상 중앙값 '+frPc(r.paths.at(-1).mid/r.reference-1)+(frFresh(r.at)?'':' · 지난 예측'));
+    frText('frForecastTitle',frChosen+'시간 · '+frNames[r.direction]);
+    frText('frForecastNote',frDate(r.at)+' 기준 → '+frDate(r.end)+' 마감 · 예상 중앙값 '+frPc(r.paths.at(-1).mid/r.reference-1)+(frFresh(r.at)?'':' · 지난 예측'));
     frText('frAdapt',r.adapted?r.adapted+'건의 새 복기 사례를 이번 예측에 참고했어요.':'이번 예측에는 2018~2025년 사례를 사용했어요.');
     frChart($('frForecastPlot'),r);
   }
   const sel=$('frJournal');const shown=journalEntries.slice(0,150); const prev=journalSelected||sel.value;
   sel.replaceChildren();
   for(const x of shown){
-    const o=document.createElement('option');o.value=x.id;o.textContent=frDate(x.at)+' · '+frNames[x.direction]+' · '+(x.review?.status||(Date.now()>=x.end?'비교 대기':'진행 중'));
+    const o=document.createElement('option');o.value=x.id;o.textContent=frDate(x.at)+' · '+LabFractal.hoursOf(x)+'시간 · '+frNames[x.direction]+' · '+(x.review?.status||(Date.now()>=x.end?'비교 대기':'진행 중'));
     sel.append(o);
   }
   sel.hidden=!shown.length;
@@ -164,19 +175,20 @@ function frRender(){
   $('frReviewGraph').hidden=!view;
   if(view){
     const a=view.review;
-    frText('frReviewTitle',a?a.status+' · 실제 '+frPc(a.actual):'아직 비교 전 · '+frDate(view.end)+' 마감');
-    frText('frMetrics',a?'경로 평균 오차 '+a.mae.toFixed(2)+'%p · 가격 유지 기준 '+a.baseline.toFixed(2)+'%p · 유사 사례 범위 '+a.inBand+'/6 봉':'');
+    frText('frReviewTitle',a?LabFractal.hoursOf(view)+'시간 · '+a.status+' · 실제 '+frPc(a.actual):'아직 비교 전 · '+frDate(view.end)+' 마감');
+    frText('frMetrics',a?'경로 평균 오차 '+a.mae.toFixed(2)+'%p · 가격 유지 기준 '+a.baseline.toFixed(2)+'%p · 유사 사례 범위 '+a.inBand+'/'+LabFractal.hoursOf(view)+' 봉':'');
     frText('frFeedback',a?a.clues.join(' ')+' 차트에서 확인된 차이이며 시장 원인을 단정하지 않아요.':'예상 경로는 최초 값 그대로 보관돼요.');
     frChart($('frReviewPlot'),view,a);
   }
   // Non-overlapping reviews only. Do not make multiple forecasts of the same move inflate the tally.
   const reviewSeq=[];
-  for(const x of journalEntries.filter(x=>x.review).sort((a,b)=>a.at-b.at))if(!reviewSeq.length||x.at>=reviewSeq.at(-1).end)reviewSeq.push(x);
+  for(const x of journalEntries.filter(x=>x.review&&LabFractal.hoursOf(x)===(view?LabFractal.hoursOf(view):frChosen)).sort((a,b)=>a.at-b.at))if(!reviewSeq.length||x.at>=reviewSeq.at(-1).end)reviewSeq.push(x);
   const scored=reviewSeq.filter(x=>x.review.status!=='보류'),hits=scored.filter(x=>x.review.status==='적중').length;
-  frText('frSummary',!shown.length?'예측을 저장하면 여기에 나타나요.':'겹치지 않는 복기 '+reviewSeq.length+'건 · '+(scored.length?'방향 '+hits+'/'+scored.length+' 적중':'아직 방향을 채점할 기록 없음')+' · '+(reviewSeq.length<12?'복기 학습 대기 '+reviewSeq.length+'/12':'조건이 비슷한 새 복기는 다음 예측에 최대 4건 반영'));
+  frText('frSummary',!shown.length?'예측을 저장하면 여기에 나타나요.':(view?LabFractal.hoursOf(view):frChosen)+'시간 · 겹치지 않는 복기 '+reviewSeq.length+'건 · '+(scored.length?'방향 '+hits+'/'+scored.length+' 적중':'아직 방향을 채점할 기록 없음')+' · '+(reviewSeq.length<12?'복기 학습 대기 '+reviewSeq.length+'/12':'조건이 비슷한 새 복기는 다음 예측에 최대 4건 반영'));
 }
 function frInit(){
   frReady=(async()=>{await frRead();frRender();})();
+  $('frPeriods').querySelectorAll('button').forEach(b=>b.onclick=()=>{frChosen=Number(b.dataset.hours);frRender();});
   $('frGo').onclick=frForecast;$('frRefresh').onclick=()=>frUpdateReviews();$('frJournal').onchange=e=>{journalSelected=e.target.value;frRender();};
   $('frTabPredict').onclick=()=>frShow('forecast');$('frTabReview').onclick=()=>frShow('review');
 }

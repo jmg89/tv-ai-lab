@@ -1,0 +1,34 @@
+{
+  "trainBefore": "2025-01-01T00:00:00.000Z",
+  "end": "2026-01-01T00:00:00.000Z",
+  "analogs": 2464,
+  "byHours": {
+    "6": {
+      "nonoverlap": 1460,
+      "brier": 0.25595893053441476,
+      "baselineBrier": 0.249718162339144,
+      "pathMaePercent": 0.5714144899927024,
+      "flatPriceMaePercent": 0.5587797961964593,
+      "calls": 372,
+      "hits": 191
+    },
+    "12": {
+      "nonoverlap": 730,
+      "brier": 0.2540834284627095,
+      "baselineBrier": 0.24998830844737077,
+      "pathMaePercent": 0.8478180502280187,
+      "flatPriceMaePercent": 0.8329561325531286,
+      "calls": 149,
+      "hits": 78
+    },
+    "24": {
+      "nonoverlap": 365,
+      "brier": 0.25878572636563524,
+      "baselineBrier": 0.25020133240582193,
+      "pathMaePercent": 1.0516467503313103,
+      "flatPriceMaePercent": 1.028991006641472,
+      "calls": 77,
+      "hits": 36
+    }
+  }
+}
