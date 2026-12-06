@@ -1,0 +1,198 @@
+{
+  "symbol": "BTCUSDT spot",
+  "source": "Binance 15m OHLCV archives",
+  "period_utc": [
+    "2025-10-01",
+    "2026-12-05"
+  ],
+  "warmup_start_utc": "2025-09-17",
+  "generated_utc": "2026-12-06T12:33:02.514977+00:00",
+  "config": {
+    "shape_bars": 12,
+    "scales": [
+      "15m",
+      "1h",
+      "4h",
+      "1d"
+    ],
+    "forecast_hours": 6,
+    "anchors_every_hours": 6,
+    "neighbours": 30,
+    "distance": "mean squared difference of normalized log-close shapes; added similarity weight 0.25"
+  },
+  "test_quarters": [
+    {
+      "quarter": "2026-Q1",
+      "train_n": 367,
+      "test_n": 359,
+      "similarity": {
+        "15m_vs_1h": {
+          "aligned_mse": 1.89789,
+          "time_shifted_mse": 1.99597,
+          "comparisons": 1818
+        },
+        "1h_vs_4h": {
+          "aligned_mse": 1.82248,
+          "time_shifted_mse": 2.01778,
+          "comparisons": 1818
+        },
+        "4h_vs_1d": {
+          "aligned_mse": 1.97895,
+          "time_shifted_mse": 1.89742,
+          "comparisons": 1818
+        }
+      },
+      "first_test_utc": "2026-01-01T00:00:00+00:00",
+      "last_test_utc": "2026-03-31T12:00:00+00:00",
+      "metrics": {
+        "historical_rate": {
+          "brier_6h": 0.2506309,
+          "path_mae_bps": 69.731
+        },
+        "single_1h": {
+          "brier_6h": 0.2474049,
+          "path_mae_bps": 70.372
+        },
+        "multiscale": {
+          "brier_6h": 0.2543796,
+          "path_mae_bps": 70.85
+        },
+        "multiscale_plus_similarity": {
+          "brier_6h": 0.249105,
+          "path_mae_bps": 70.202
+        }
+      }
+    },
+    {
+      "quarter": "2026-Q2",
+      "train_n": 727,
+      "test_n": 363,
+      "similarity": {
+        "15m_vs_1h": {
+          "aligned_mse": 1.86446,
+          "time_shifted_mse": 1.97667,
+          "comparisons": 1842
+        },
+        "1h_vs_4h": {
+          "aligned_mse": 1.70242,
+          "time_shifted_mse": 1.98947,
+          "comparisons": 1842
+        },
+        "4h_vs_1d": {
+          "aligned_mse": 1.82588,
+          "time_shifted_mse": 1.92023,
+          "comparisons": 1842
+        }
+      },
+      "first_test_utc": "2026-04-01T00:00:00+00:00",
+      "last_test_utc": "2026-06-30T12:00:00+00:00",
+      "metrics": {
+        "historical_rate": {
+          "brier_6h": 0.2491131,
+          "path_mae_bps": 52.384
+        },
+        "single_1h": {
+          "brier_6h": 0.2597737,
+          "path_mae_bps": 53.63
+        },
+        "multiscale": {
+          "brier_6h": 0.2602041,
+          "path_mae_bps": 53.523
+        },
+        "multiscale_plus_similarity": {
+          "brier_6h": 0.2590635,
+          "path_mae_bps": 53.469
+        }
+      }
+    },
+    {
+      "quarter": "2026-Q3",
+      "train_n": 1091,
+      "test_n": 367,
+      "similarity": {
+        "15m_vs_1h": {
+          "aligned_mse": 1.93753,
+          "time_shifted_mse": 2.01478,
+          "comparisons": 1866
+        },
+        "1h_vs_4h": {
+          "aligned_mse": 1.9566,
+          "time_shifted_mse": 1.98688,
+          "comparisons": 1866
+        },
+        "4h_vs_1d": {
+          "aligned_mse": 2.08902,
+          "time_shifted_mse": 1.93416,
+          "comparisons": 1866
+        }
+      },
+      "first_test_utc": "2026-07-01T00:00:00+00:00",
+      "last_test_utc": "2026-09-30T12:00:00+00:00",
+      "metrics": {
+        "historical_rate": {
+          "brier_6h": 0.2533731,
+          "path_mae_bps": 46.347
+        },
+        "single_1h": {
+          "brier_6h": 0.2654095,
+          "path_mae_bps": 47.926
+        },
+        "multiscale": {
+          "brier_6h": 0.2513358,
+          "path_mae_bps": 47.323
+        },
+        "multiscale_plus_similarity": {
+          "brier_6h": 0.2542841,
+          "path_mae_bps": 47.547
+        }
+      }
+    },
+    {
+      "quarter": "2026-Q4",
+      "train_n": 1459,
+      "test_n": 264,
+      "similarity": {
+        "15m_vs_1h": {
+          "aligned_mse": 1.90655,
+          "time_shifted_mse": 1.94993,
+          "comparisons": 1248
+        },
+        "1h_vs_4h": {
+          "aligned_mse": 1.73019,
+          "time_shifted_mse": 1.92997,
+          "comparisons": 1248
+        },
+        "4h_vs_1d": {
+          "aligned_mse": 1.58197,
+          "time_shifted_mse": 1.68542,
+          "comparisons": 1248
+        }
+      },
+      "first_test_utc": "2026-10-01T00:00:00+00:00",
+      "last_test_utc": "2026-12-05T18:00:00+00:00",
+      "metrics": {
+        "historical_rate": {
+          "brier_6h": 0.2499586,
+          "path_mae_bps": 63.61
+        },
+        "single_1h": {
+          "brier_6h": 0.2461381,
+          "path_mae_bps": 63.81
+        },
+        "multiscale": {
+          "brier_6h": 0.2618593,
+          "path_mae_bps": 64.808
+        },
+        "multiscale_plus_similarity": {
+          "brier_6h": 0.2615153,
+          "path_mae_bps": 64.699
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Exploratory settings, not tuned using test data; a new future holdout is needed after any tuning.",
+    "Close-only scaled paths; no full order execution, fees, spread, or slippage modeled.",
+    "Metrics measure predictions, not trade profitability; prototype has no live forecast or market orders."
+  ]
+}
