@@ -1,0 +1,16 @@
+{
+  "trainUntil": "2025-01-01T00:00:00.000Z",
+  "end": "2026-01-01T00:00:00.000Z",
+  "trainCount": 2486,
+  "nonOverlapping": 1460,
+  "skips": 0,
+  "upRateBaseline": 0.5193081255028158,
+  "brier": 0.2560856375782164,
+  "baseBrier": 0.24971156653567977,
+  "pathMaePercent": 0.5718087670329856,
+  "flatPriceMaePercent": 0.5587797961964593,
+  "calls": 375,
+  "hits": 191,
+  "flat": 194,
+  "neutral": 1028
+}
