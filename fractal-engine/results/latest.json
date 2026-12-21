@@ -2,21 +2,21 @@
   "source": "Binance BTCUSDT spot official OHLCV archives",
   "period_utc": [
     "2026-01-01",
-    "2026-12-19"
+    "2026-12-20"
   ],
-  "generated_utc": "2026-12-20T03:56:22.125896+00:00",
+  "generated_utc": "2026-12-21T04:11:30.237934+00:00",
   "timeframes": {
     "1d": {
-      "candles": 353,
+      "candles": 354,
       "first_utc": "2026-01-01T00:00:00+00:00",
-      "last_utc": "2026-12-19T00:00:00+00:00",
+      "last_utc": "2026-12-20T00:00:00+00:00",
       "horizon_10": {
         "status": "evaluated",
-        "train_samples": 257,
+        "train_samples": 258,
         "test_samples": 61,
         "horizon_bars": 10,
-        "brier": 0.241805,
-        "baseline_brier": 0.261125,
+        "brier": 0.240744,
+        "baseline_brier": 0.259857,
         "beats_baseline": true,
         "patterns": {
           "inside|up|high": {
@@ -27,9 +27,9 @@
             "p90_return": 0.068306
           },
           "inside|down|high": {
-            "n": 99,
-            "p_up": 0.5253,
-            "median_return": 0.003757,
+            "n": 100,
+            "p_up": 0.52,
+            "median_return": 0.003432,
             "p10_return": -0.121223,
             "p90_return": 0.105408
           },
@@ -51,38 +51,38 @@
       }
     },
     "1h": {
-      "candles": 8472,
+      "candles": 8496,
       "first_utc": "2026-01-01T00:00:00+00:00",
-      "last_utc": "2026-12-19T23:00:00+00:00",
+      "last_utc": "2026-12-20T23:00:00+00:00",
       "horizon_10": {
         "status": "evaluated",
-        "train_samples": 6751,
-        "test_samples": 1685,
+        "train_samples": 6770,
+        "test_samples": 1690,
         "horizon_bars": 10,
-        "brier": 0.251703,
-        "baseline_brier": 0.250787,
+        "brier": 0.25196,
+        "baseline_brier": 0.250985,
         "beats_baseline": false,
         "patterns": {
           "inside|down|low": {
-            "n": 1834,
-            "p_up": 0.53,
-            "median_return": 0.000653,
+            "n": 1836,
+            "p_up": 0.5305,
+            "median_return": 0.000658,
             "p10_return": -0.015505,
             "p90_return": 0.01302
           },
           "above|up|low": {
-            "n": 706,
-            "p_up": 0.4533,
-            "median_return": -0.000946,
-            "p10_return": -0.014702,
-            "p90_return": 0.012304
+            "n": 714,
+            "p_up": 0.4552,
+            "median_return": -0.00088,
+            "p10_return": -0.01462,
+            "p90_return": 0.012189
           },
           "inside|up|low": {
-            "n": 1809,
-            "p_up": 0.4876,
-            "median_return": -0.00025,
-            "p10_return": -0.014655,
-            "p90_return": 0.012684
+            "n": 1818,
+            "p_up": 0.4901,
+            "median_return": -0.00021,
+            "p10_return": -0.014596,
+            "p90_return": 0.012624
           },
           "above|up|high": {
             "n": 311,
@@ -123,45 +123,45 @@
       }
     },
     "15m": {
-      "candles": 33888,
+      "candles": 33984,
       "first_utc": "2026-01-01T00:00:00+00:00",
-      "last_utc": "2026-12-19T23:45:00+00:00",
+      "last_utc": "2026-12-20T23:45:00+00:00",
       "horizon_10": {
         "status": "evaluated",
-        "train_samples": 27085,
-        "test_samples": 6768,
+        "train_samples": 27162,
+        "test_samples": 6787,
         "horizon_bars": 10,
-        "brier": 0.249521,
-        "baseline_brier": 0.250065,
+        "brier": 0.249537,
+        "baseline_brier": 0.250075,
         "beats_baseline": true,
         "patterns": {
           "below|down|low": {
-            "n": 3946,
+            "n": 3949,
             "p_up": 0.5449,
-            "median_return": 0.000542,
+            "median_return": 0.000543,
             "p10_return": -0.007393,
             "p90_return": 0.007413
           },
           "inside|down|low": {
-            "n": 9007,
-            "p_up": 0.5214,
+            "n": 9038,
+            "p_up": 0.5219,
             "median_return": 0.000203,
-            "p10_return": -0.007078,
-            "p90_return": 0.006825
+            "p10_return": -0.007057,
+            "p90_return": 0.00682
           },
           "inside|up|low": {
-            "n": 9114,
-            "p_up": 0.4786,
-            "median_return": -0.00019,
-            "p10_return": -0.006784,
-            "p90_return": 0.006458
+            "n": 9147,
+            "p_up": 0.4782,
+            "median_return": -0.000189,
+            "p10_return": -0.006759,
+            "p90_return": 0.00645
           },
           "above|up|low": {
-            "n": 3802,
-            "p_up": 0.4603,
-            "median_return": -0.000349,
-            "p10_return": -0.007489,
-            "p90_return": 0.007241
+            "n": 3812,
+            "p_up": 0.4607,
+            "median_return": -0.000345,
+            "p10_return": -0.007481,
+            "p90_return": 0.007236
           },
           "above|down|low": {
             "n": 33,
@@ -202,59 +202,59 @@
       }
     },
     "5m": {
-      "candles": 101664,
+      "candles": 101952,
       "first_utc": "2026-01-01T00:00:00+00:00",
-      "last_utc": "2026-12-19T23:55:00+00:00",
+      "last_utc": "2026-12-20T23:55:00+00:00",
       "horizon_10": {
         "status": "evaluated",
-        "train_samples": 81300,
-        "test_samples": 20323,
+        "train_samples": 81530,
+        "test_samples": 20381,
         "horizon_bars": 10,
-        "brier": 0.250128,
-        "baseline_brier": 0.250064,
+        "brier": 0.250204,
+        "baseline_brier": 0.250067,
         "beats_baseline": false,
         "patterns": {
           "inside|down|low": {
-            "n": 26614,
+            "n": 26685,
             "p_up": 0.5056,
             "median_return": 3.1e-05,
-            "p10_return": -0.004053,
-            "p90_return": 0.003966
+            "p10_return": -0.004045,
+            "p90_return": 0.003959
           },
           "inside|up|low": {
-            "n": 26837,
+            "n": 26915,
             "p_up": 0.4899,
-            "median_return": -5.6e-05,
-            "p10_return": -0.004003,
-            "p90_return": 0.003931
+            "median_return": -5.4e-05,
+            "p10_return": -0.003991,
+            "p90_return": 0.003924
           },
           "below|down|low": {
-            "n": 13565,
-            "p_up": 0.5468,
-            "median_return": 0.000292,
-            "p10_return": -0.004127,
-            "p90_return": 0.004394
+            "n": 13607,
+            "p_up": 0.5471,
+            "median_return": 0.00029,
+            "p10_return": -0.004121,
+            "p90_return": 0.004383
           },
           "above|up|low": {
-            "n": 13474,
-            "p_up": 0.4711,
-            "median_return": -0.000159,
-            "p10_return": -0.004037,
-            "p90_return": 0.003915
+            "n": 13510,
+            "p_up": 0.4705,
+            "median_return": -0.000163,
+            "p10_return": -0.004036,
+            "p90_return": 0.003906
           },
           "above|down|low": {
-            "n": 138,
-            "p_up": 0.4638,
-            "median_return": -0.000132,
+            "n": 139,
+            "p_up": 0.4676,
+            "median_return": -8.7e-05,
             "p10_return": -0.003426,
             "p90_return": 0.003697
           },
           "below|up|low": {
-            "n": 120,
-            "p_up": 0.525,
-            "median_return": 7.7e-05,
-            "p10_return": -0.003806,
-            "p90_return": 0.003981
+            "n": 122,
+            "p_up": 0.5328,
+            "median_return": 9e-05,
+            "p10_return": -0.003679,
+            "p90_return": 0.003916
           },
           "above|up|high": {
             "n": 137,
@@ -288,45 +288,45 @@
       }
     },
     "1m": {
-      "candles": 508320,
+      "candles": 509760,
       "first_utc": "2026-01-01T00:00:00+00:00",
-      "last_utc": "2026-12-19T23:59:00+00:00",
+      "last_utc": "2026-12-20T23:59:00+00:00",
       "horizon_10": {
         "status": "evaluated",
-        "train_samples": 406629,
-        "test_samples": 101654,
+        "train_samples": 407781,
+        "test_samples": 101942,
         "horizon_bars": 10,
-        "brier": 0.24956,
+        "brier": 0.249558,
         "baseline_brier": 0.249924,
         "beats_baseline": true,
         "patterns": {
           "inside|up|low": {
-            "n": 127624,
+            "n": 127984,
             "p_up": 0.4885,
             "median_return": -2.4e-05,
-            "p10_return": -0.001817,
-            "p90_return": 0.001786
+            "p10_return": -0.001814,
+            "p90_return": 0.001782
           },
           "above|up|low": {
-            "n": 73435,
-            "p_up": 0.4761,
-            "median_return": -6e-05,
-            "p10_return": -0.00188,
-            "p90_return": 0.001776
+            "n": 73643,
+            "p_up": 0.476,
+            "median_return": -5.9e-05,
+            "p10_return": -0.001878,
+            "p90_return": 0.001773
           },
           "below|down|low": {
-            "n": 75589,
-            "p_up": 0.5243,
+            "n": 75789,
+            "p_up": 0.5244,
             "median_return": 6.4e-05,
-            "p10_return": -0.001858,
-            "p90_return": 0.001966
+            "p10_return": -0.001855,
+            "p90_return": 0.001963
           },
           "inside|down|low": {
-            "n": 128745,
-            "p_up": 0.5023,
+            "n": 129128,
+            "p_up": 0.5024,
             "median_return": 3e-06,
-            "p10_return": -0.001796,
-            "p90_return": 0.001784
+            "p10_return": -0.001793,
+            "p90_return": 0.00178
           },
           "above|down|low": {
             "n": 521,
@@ -336,9 +336,9 @@
             "p90_return": 0.00172
           },
           "below|up|low": {
-            "n": 595,
-            "p_up": 0.4924,
-            "median_return": -3.8e-05,
+            "n": 596,
+            "p_up": 0.4933,
+            "median_return": -3.6e-05,
             "p10_return": -0.002209,
             "p90_return": 0.002173
           },
