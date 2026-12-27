@@ -2,27 +2,27 @@
   "source": "Binance BTCUSDT spot official OHLCV archives",
   "period_utc": [
     "2026-01-01",
-    "2026-12-25"
+    "2026-12-26"
   ],
-  "generated_utc": "2026-12-26T03:59:41.190385+00:00",
+  "generated_utc": "2026-12-27T04:05:10.331530+00:00",
   "timeframes": {
     "1d": {
-      "candles": 359,
+      "candles": 360,
       "first_utc": "2026-01-01T00:00:00+00:00",
-      "last_utc": "2026-12-25T00:00:00+00:00",
+      "last_utc": "2026-12-26T00:00:00+00:00",
       "horizon_10": {
         "status": "evaluated",
-        "train_samples": 262,
+        "train_samples": 263,
         "test_samples": 62,
         "horizon_bars": 10,
-        "brier": 0.237754,
-        "baseline_brier": 0.25297,
+        "brier": 0.238448,
+        "baseline_brier": 0.251414,
         "beats_baseline": true,
         "patterns": {
           "inside|up|high": {
-            "n": 89,
-            "p_up": 0.5169,
-            "median_return": 0.001877,
+            "n": 90,
+            "p_up": 0.5111,
+            "median_return": 0.001513,
             "p10_return": -0.056578,
             "p90_return": 0.068306
           },
@@ -51,24 +51,24 @@
       }
     },
     "1h": {
-      "candles": 8616,
+      "candles": 8640,
       "first_utc": "2026-01-01T00:00:00+00:00",
-      "last_utc": "2026-12-25T23:00:00+00:00",
+      "last_utc": "2026-12-26T23:00:00+00:00",
       "horizon_10": {
         "status": "evaluated",
-        "train_samples": 6866,
-        "test_samples": 1714,
+        "train_samples": 6886,
+        "test_samples": 1718,
         "horizon_bars": 10,
-        "brier": 0.252159,
-        "baseline_brier": 0.250796,
+        "brier": 0.252178,
+        "baseline_brier": 0.250814,
         "beats_baseline": false,
         "patterns": {
           "inside|down|low": {
-            "n": 1866,
-            "p_up": 0.5316,
-            "median_return": 0.000658,
-            "p10_return": -0.015505,
-            "p90_return": 0.012813
+            "n": 1875,
+            "p_up": 0.5317,
+            "median_return": 0.000661,
+            "p10_return": -0.015503,
+            "p90_return": 0.01302
           },
           "above|up|low": {
             "n": 722,
@@ -78,11 +78,11 @@
             "p90_return": 0.012177
           },
           "inside|up|low": {
-            "n": 1849,
-            "p_up": 0.49,
-            "median_return": -0.000206,
-            "p10_return": -0.014766,
-            "p90_return": 0.01245
+            "n": 1854,
+            "p_up": 0.4908,
+            "median_return": -0.000205,
+            "p10_return": -0.014728,
+            "p90_return": 0.012624
           },
           "above|up|high": {
             "n": 318,
@@ -92,30 +92,30 @@
             "p90_return": 0.020348
           },
           "inside|up|high": {
-            "n": 572,
-            "p_up": 0.4913,
-            "median_return": -0.00053,
+            "n": 573,
+            "p_up": 0.4904,
+            "median_return": -0.000567,
             "p10_return": -0.01737,
             "p90_return": 0.018596
           },
           "inside|down|high": {
-            "n": 547,
-            "p_up": 0.5411,
-            "median_return": 0.00108,
+            "n": 549,
+            "p_up": 0.5392,
+            "median_return": 0.001014,
             "p10_return": -0.019636,
             "p90_return": 0.019326
           },
           "below|down|low": {
-            "n": 604,
-            "p_up": 0.5331,
+            "n": 606,
+            "p_up": 0.533,
             "median_return": 0.000925,
             "p10_return": -0.016235,
-            "p90_return": 0.012852
+            "p90_return": 0.013087
           },
           "below|down|high": {
-            "n": 377,
-            "p_up": 0.5358,
-            "median_return": 0.001309,
+            "n": 378,
+            "p_up": 0.5344,
+            "median_return": 0.0013,
             "p10_return": -0.015807,
             "p90_return": 0.020411
           }
@@ -123,44 +123,44 @@
       }
     },
     "15m": {
-      "candles": 34464,
+      "candles": 34560,
       "first_utc": "2026-01-01T00:00:00+00:00",
-      "last_utc": "2026-12-25T23:45:00+00:00",
+      "last_utc": "2026-12-26T23:45:00+00:00",
       "horizon_10": {
         "status": "evaluated",
-        "train_samples": 27546,
-        "test_samples": 6883,
+        "train_samples": 27623,
+        "test_samples": 6902,
         "horizon_bars": 10,
-        "brier": 0.249824,
-        "baseline_brier": 0.250014,
+        "brier": 0.249821,
+        "baseline_brier": 0.250015,
         "beats_baseline": true,
         "patterns": {
           "below|down|low": {
-            "n": 4019,
+            "n": 4035,
             "p_up": 0.5442,
             "median_return": 0.000532,
             "p10_return": -0.007379,
-            "p90_return": 0.007388
+            "p90_return": 0.007457
           },
           "inside|down|low": {
-            "n": 9159,
-            "p_up": 0.5213,
+            "n": 9186,
+            "p_up": 0.5214,
             "median_return": 0.0002,
-            "p10_return": -0.007046,
-            "p90_return": 0.006806
+            "p10_return": -0.007038,
+            "p90_return": 0.00678
           },
           "inside|up|low": {
-            "n": 9279,
+            "n": 9300,
             "p_up": 0.4776,
             "median_return": -0.000192,
-            "p10_return": -0.006782,
-            "p90_return": 0.006458
+            "p10_return": -0.00678,
+            "p90_return": 0.006461
           },
           "above|up|low": {
-            "n": 3869,
-            "p_up": 0.4564,
-            "median_return": -0.000388,
-            "p10_return": -0.007489,
+            "n": 3875,
+            "p_up": 0.4563,
+            "median_return": -0.00039,
+            "p10_return": -0.007481,
             "p90_return": 0.00712
           },
           "above|down|low": {
@@ -171,11 +171,11 @@
             "p90_return": 0.00576
           },
           "above|up|high": {
-            "n": 270,
-            "p_up": 0.5,
-            "median_return": 1.4e-05,
-            "p10_return": -0.010982,
-            "p90_return": 0.010892
+            "n": 275,
+            "p_up": 0.5018,
+            "median_return": 0.000123,
+            "p10_return": -0.010938,
+            "p90_return": 0.01079
           },
           "below|down|high": {
             "n": 275,
@@ -185,18 +185,18 @@
             "p90_return": 0.0226
           },
           "inside|up|high": {
-            "n": 327,
-            "p_up": 0.5199,
-            "median_return": 0.000371,
+            "n": 328,
+            "p_up": 0.5183,
+            "median_return": 0.000358,
             "p10_return": -0.012314,
             "p90_return": 0.011318
           },
           "inside|down|high": {
-            "n": 281,
-            "p_up": 0.5516,
-            "median_return": 0.001032,
+            "n": 282,
+            "p_up": 0.5532,
+            "median_return": 0.001042,
             "p10_return": -0.015614,
-            "p90_return": 0.015572
+            "p90_return": 0.013827
           },
           "below|up|low": {
             "n": 30,
@@ -209,57 +209,57 @@
       }
     },
     "5m": {
-      "candles": 103392,
+      "candles": 103680,
       "first_utc": "2026-01-01T00:00:00+00:00",
-      "last_utc": "2026-12-25T23:55:00+00:00",
+      "last_utc": "2026-12-26T23:55:00+00:00",
       "horizon_10": {
         "status": "evaluated",
-        "train_samples": 82682,
-        "test_samples": 20669,
+        "train_samples": 82913,
+        "test_samples": 20726,
         "horizon_bars": 10,
-        "brier": 0.250376,
-        "baseline_brier": 0.250051,
+        "brier": 0.250372,
+        "baseline_brier": 0.250049,
         "beats_baseline": false,
         "patterns": {
           "inside|down|low": {
-            "n": 27075,
-            "p_up": 0.5053,
-            "median_return": 3e-05,
-            "p10_return": -0.004045,
-            "p90_return": 0.003954
+            "n": 27143,
+            "p_up": 0.505,
+            "median_return": 2.8e-05,
+            "p10_return": -0.00405,
+            "p90_return": 0.003958
           },
           "inside|up|low": {
-            "n": 27272,
-            "p_up": 0.4895,
-            "median_return": -5.7e-05,
-            "p10_return": -0.003994,
-            "p90_return": 0.003911
-          },
-          "below|down|low": {
-            "n": 13806,
-            "p_up": 0.5478,
-            "median_return": 0.000293,
-            "p10_return": -0.004097,
-            "p90_return": 0.004386
-          },
-          "above|up|low": {
-            "n": 13714,
-            "p_up": 0.4708,
-            "median_return": -0.000162,
-            "p10_return": -0.004033,
+            "n": 27351,
+            "p_up": 0.4893,
+            "median_return": -5.9e-05,
+            "p10_return": -0.004003,
             "p90_return": 0.003915
           },
+          "below|down|low": {
+            "n": 13844,
+            "p_up": 0.5483,
+            "median_return": 0.000295,
+            "p10_return": -0.004087,
+            "p90_return": 0.004398
+          },
+          "above|up|low": {
+            "n": 13758,
+            "p_up": 0.4709,
+            "median_return": -0.000161,
+            "p10_return": -0.004036,
+            "p90_return": 0.003932
+          },
           "above|down|low": {
-            "n": 140,
-            "p_up": 0.4643,
-            "median_return": -0.000132,
-            "p10_return": -0.003426,
+            "n": 141,
+            "p_up": 0.4681,
+            "median_return": -8.7e-05,
+            "p10_return": -0.003365,
             "p90_return": 0.003697
           },
           "below|up|low": {
-            "n": 123,
-            "p_up": 0.5366,
-            "median_return": 9.3e-05,
+            "n": 124,
+            "p_up": 0.5323,
+            "median_return": 9e-05,
             "p10_return": -0.003679,
             "p90_return": 0.003916
           },
@@ -295,58 +295,58 @@
       }
     },
     "1m": {
-      "candles": 516960,
+      "candles": 518400,
       "first_utc": "2026-01-01T00:00:00+00:00",
-      "last_utc": "2026-12-25T23:59:00+00:00",
+      "last_utc": "2026-12-26T23:59:00+00:00",
       "horizon_10": {
         "status": "evaluated",
-        "train_samples": 413541,
-        "test_samples": 103382,
+        "train_samples": 414693,
+        "test_samples": 103670,
         "horizon_bars": 10,
-        "brier": 0.249532,
+        "brier": 0.249507,
         "baseline_brier": 0.249931,
         "beats_baseline": true,
         "patterns": {
           "inside|up|low": {
-            "n": 129788,
-            "p_up": 0.4885,
+            "n": 130143,
+            "p_up": 0.4886,
             "median_return": -2.4e-05,
             "p10_return": -0.001811,
-            "p90_return": 0.00178
+            "p90_return": 0.001781
           },
           "above|up|low": {
-            "n": 74652,
-            "p_up": 0.4762,
+            "n": 74880,
+            "p_up": 0.4765,
             "median_return": -5.8e-05,
             "p10_return": -0.001872,
-            "p90_return": 0.001774
+            "p90_return": 0.001776
           },
           "below|down|low": {
-            "n": 76903,
-            "p_up": 0.5242,
-            "median_return": 6.3e-05,
-            "p10_return": -0.001848,
+            "n": 77141,
+            "p_up": 0.5239,
+            "median_return": 6.2e-05,
+            "p10_return": -0.00185,
             "p90_return": 0.001957
           },
           "inside|down|low": {
-            "n": 130943,
-            "p_up": 0.502,
+            "n": 131267,
+            "p_up": 0.5021,
             "median_return": 2e-06,
-            "p10_return": -0.001791,
-            "p90_return": 0.001775
+            "p10_return": -0.001792,
+            "p90_return": 0.001776
           },
           "above|down|low": {
-            "n": 527,
-            "p_up": 0.4877,
-            "median_return": -3.8e-05,
+            "n": 529,
+            "p_up": 0.4896,
+            "median_return": -3.7e-05,
             "p10_return": -0.002167,
             "p90_return": 0.00172
           },
           "below|up|low": {
-            "n": 608,
-            "p_up": 0.4967,
+            "n": 613,
+            "p_up": 0.4976,
             "median_return": -2.4e-05,
-            "p10_return": -0.002189,
+            "p10_return": -0.002178,
             "p90_return": 0.002201
           },
           "inside|up|high": {
